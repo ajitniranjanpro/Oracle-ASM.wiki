@@ -58,7 +58,7 @@ Stripe and mirror everything (SAME methodology)
 Optimized for Oracle I/O patterns
 Reduced file fragmentation
 
-Common Interview Questions & Answers
+# Common Interview Questions & Answers
 Q: What's the difference between ASM instance and Database instance?
 
 ASM instance: Manages storage, smaller SGA, uses ASM parameter file
