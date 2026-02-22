@@ -1,3 +1,6 @@
+
+PARAMETER & PASSWORDFILE:
+
 # PARAMETER FILE (Initialisation Parameter File)
 
 A Parameter File is an initialisation file used by Oracle Database during startup to define instance configuration settings, such as memory allocation, processes, the database name, and database behaviour.
