@@ -161,7 +161,8 @@ User entry gets added to the password file.
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+<!--StartFragment--><h2 data-start="3367" data-end="3398">Interview Difference Table</h2>
+<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
 Feature | Parameter File | Password File
 -- | -- | --
 Purpose | Database configuration | Admin authentication
@@ -170,7 +171,7 @@ Editable | Yes (PFILE) | No (binary)
 File Type | Text/Binary | Binary
 Controls | Memory, processes, DB behavior | SYSDBA access
 
-</body></html><!--EndFragment-->
+</div></div><!--EndFragment-->
 </body>
 </html>
 
