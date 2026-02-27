@@ -101,5 +101,7 @@ SCOPE=SPFILE: The change is written to the binary SPFILE but does not affect the
 
 SCOPE=BOTH: The change is applied to both the running instance and the SPFILE. This is the default for most dynamic parameters.
 
-
+ALTER SYSTEM SET parameter_name=value SCOPE=MEMORY;
+ALTER SYSTEM SET parameter_name=value SCOPE=SPFILE;
+ALTER SYSTEM SET parameter_name=value SCOPE=BOTH;
 
