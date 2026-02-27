@@ -107,3 +107,20 @@ ALTER SYSTEM SET parameter_name=value SCOPE=SPFILE;
 
 ALTER SYSTEM SET parameter_name=value SCOPE=BOTH;
 
+6.How to check which parameter files required DB bounce for the changes to get reflected?
+
+Identifying Parameters Requiring a "DB Bounce"
+
+Parameters that cannot be changed while the database is running are called static parameters. If you try to change them with SCOPE=MEMORY or BOTH, Oracle will throw an error.
+
+To check which parameters require a restart:
+
+SELECT name, value FROM v$parameter 
+WHERE isses_modifiable = 'FALSE' 
+  AND issys_modifiable = 'FALSE';
+
+7.How to check which parameter files which can be change dynamically ?
+
+
+8.How to check which parameter files cannot be changed?
+
