@@ -21,3 +21,25 @@ To create a password file for PROD instance with the password oracle1, you will 
 
 <img width="571" height="287" alt="image" src="https://github.com/user-attachments/assets/c0d14ea9-96ed-40c9-b8ed-91bf5e8803e6" />
 
+
+***
+
+**_3.Create parameterfile in different location /u01 & start the DB to up and running condition._**
+
+Step 1: Create the PFILE in the New Location
+
+CREATE PFILE='/u01/initPROD.ora' FROM SPFILE;
+
+Step 2: Shut Down the Database
+
+SHUTDOWN IMMEDIATE;
+
+Step 3: Start the Database using the new PFILE
+
+STARTUP PFILE='/u01/initPROD.ora';
+
+Step 4: Verify the Database Status
+
+SELECT status FROM v$instance;
+SHOW PARAMETER spfile;
+
