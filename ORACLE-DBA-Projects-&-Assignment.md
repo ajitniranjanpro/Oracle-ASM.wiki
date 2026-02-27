@@ -58,6 +58,9 @@ _**4.How to check all parameters associated with the database?**_
 
 SHOW PARAMETER;
 
+<img width="700" height="402" alt="image" src="https://github.com/user-attachments/assets/e8a0606a-7430-4fb5-aaa4-28722e525303" />
+
+
 2. View Running Parameters (Memory)
 
 Query dynamic performance view: 
@@ -81,4 +84,7 @@ SELECT name, value, ismodified FROM v$parameter
 WHERE ismodified <> 'FALSE';
 
 5. Check Specific Parameter
+
+SHOW PARAMETER db_name;
+
 
