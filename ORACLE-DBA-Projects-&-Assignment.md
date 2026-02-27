@@ -15,4 +15,6 @@ SHOW PARAMETER spfile;
 ***
 **_2. Create a password file with sys password as oracle1_**
 
+To create a password file for PROD instance with the password oracle1, you will use the Oracle Password Utility (orapwd) from the operating system command line (not from within SQL*Plus).
+
 
