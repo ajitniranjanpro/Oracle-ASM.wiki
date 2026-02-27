@@ -19,3 +19,5 @@ To create a password file for PROD instance with the password oracle1, you will 
 
 <img width="896" height="283" alt="image" src="https://github.com/user-attachments/assets/28ddd972-9b0d-46f2-8492-4bd349150ee5" />
 
+<img width="571" height="287" alt="image" src="https://github.com/user-attachments/assets/c0d14ea9-96ed-40c9-b8ed-91bf5e8803e6" />
+
