@@ -1,6 +1,6 @@
 # PARAMETER & PASSWORDFILE:
 
-**## 1. Create pfile from spfile to location '/home/oracle/init<sid.ora>'**
+**___1. Create pfile from spfile to location '/home/oracle/init<sid.ora>'___**
 
 CREATE PFILE='/home/oracle/initPROD.ora' FROM SPFILE;
 
