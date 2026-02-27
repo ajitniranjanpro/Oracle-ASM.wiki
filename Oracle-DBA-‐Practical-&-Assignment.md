@@ -2,7 +2,8 @@
 
 CREATE PFILE='/home/oracle/initPROD.ora' FROM SPFILE;
 
-<img width="520" height="49" alt="image" src="https://github.com/user-attachments/assets/d4a8bc39-d320-4ccb-9bfc-c456335ad52f" />
+<img width="574" height="412" alt="image" src="https://github.com/user-attachments/assets/3cde155e-9533-45df-ba7c-a2401da7b56f" />
+
 
 SHOW PARAMETER spfile;
 
