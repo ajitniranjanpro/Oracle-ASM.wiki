@@ -107,6 +107,8 @@ ALTER SYSTEM SET parameter_name=value SCOPE=SPFILE;
 
 ALTER SYSTEM SET parameter_name=value SCOPE=BOTH;
 
+***
+
 **_6. How to check which parameter files required DB bounce for the changes to get reflected?_**
 
 Identifying Parameters Requiring a "DB Bounce"
@@ -119,7 +121,21 @@ SELECT name, value FROM v$parameter
 WHERE isses_modifiable = 'FALSE' 
   AND issys_modifiable = 'FALSE';
 
-7.How to check which parameter files which can be change dynamically ?
+If ISSYS_MODIFIABLE is FALSE, a DB bounce is required for the change to take effect.
+
+***
+
+**_7. How to check which parameter files which can be change dynamically ?_**
+
+Identifying Dynamic (Changeable) Parameters:
+Dynamic parameters can be changed without stopping the database. You can identify them by querying the v$parameter view:
+
+SELECT name, value, issys_modifiable FROM v$parameter 
+
+WHERE issys_modifiable != 'FALSE';
+
+
+***
 
 
 8.How to check which parameter files cannot be changed?
