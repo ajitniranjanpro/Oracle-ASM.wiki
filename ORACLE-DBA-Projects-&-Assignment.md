@@ -88,3 +88,18 @@ WHERE ismodified <> 'FALSE';
 SHOW PARAMETER db_name;
 
 
+***
+
+
+_**5.How to change specific parameters with Scope=both/spfile/memory?**_
+
+To change a parameter, use the ALTER SYSTEM command. The SCOPE clause determines where the change is applied:
+
+SCOPE=MEMORY: The change takes effect immediately but is lost when the database restarts.
+
+SCOPE=SPFILE: The change is written to the binary SPFILE but does not affect the currently running instance. It takes effect only after a DB bounce (restart).
+
+SCOPE=BOTH: The change is applied to both the running instance and the SPFILE. This is the default for most dynamic parameters.
+
+
+
