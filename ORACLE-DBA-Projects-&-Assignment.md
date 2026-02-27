@@ -50,3 +50,6 @@ SHOW PARAMETER spfile;
 <img width="730" height="479" alt="image" src="https://github.com/user-attachments/assets/e1ac14d7-d71c-47dd-b4fe-15850860b4ea" />
 
 
+***
+
+_**4.How to check all parameters associated with the database?**_
