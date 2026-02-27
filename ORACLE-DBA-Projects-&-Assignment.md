@@ -13,6 +13,6 @@ SHOW PARAMETER spfile;
 
 
 ***
+**_2. Create a password file with sys password as oracle1_**
 
 
-_**## 2. * Create password file with sys password as oracle1**_
