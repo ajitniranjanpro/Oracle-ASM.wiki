@@ -53,3 +53,27 @@ SHOW PARAMETER spfile;
 ***
 
 _**4.How to check all parameters associated with the database?**_
+
+1. Display All Parameters (SQL*Plus Command)
+
+SHOW PARAMETER;
+
+2. View Running Parameters (Memory)
+
+Query dynamic performance view: Shows parameters currently loaded into memory.
+SELECT name, value FROM v$parameter 
+ORDER BY name;
+
+3. View Persistent Parameters (SPFILE)
+
+Displays parameters stored in SPFILE: 
+SELECT name, value FROM v$spparameter
+ORDER BY name;
+
+4. Identify Modified Parameters
+
+Identifies parameters modified after instance startup :
+
+SELECT name, value, ismodified FROM v$parameter
+WHERE ismodified <> 'FALSE';
+
