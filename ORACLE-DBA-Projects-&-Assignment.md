@@ -107,7 +107,7 @@ ALTER SYSTEM SET parameter_name=value SCOPE=SPFILE;
 
 ALTER SYSTEM SET parameter_name=value SCOPE=BOTH;
 
-6.How to check which parameter files required DB bounce for the changes to get reflected?
+_**6.How to check which parameter files required DB bounce for the changes to get reflected?**_
 
 Identifying Parameters Requiring a "DB Bounce"
 
