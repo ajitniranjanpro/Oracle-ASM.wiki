@@ -30,6 +30,10 @@ Step 1: Create the PFILE in the New Location
 
 CREATE PFILE='/u01/initPROD.ora' FROM SPFILE;
 
+<img width="604" height="307" alt="image" src="https://github.com/user-attachments/assets/15e4f9e1-0896-417b-86cd-d2381277702a" />
+<img width="502" height="277" alt="image" src="https://github.com/user-attachments/assets/429197b0-a4fe-49d6-98af-cd548fa831ed" />
+<img width="465" height="79" alt="image" src="https://github.com/user-attachments/assets/7b9aa087-4185-4d7b-9442-f85df256febc" />
+
 Step 2: Shut Down the Database
 
 SHUTDOWN IMMEDIATE;
