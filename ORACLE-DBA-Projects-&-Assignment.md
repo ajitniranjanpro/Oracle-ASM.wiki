@@ -260,8 +260,19 @@ STARTUP;
 ***
 
 
+## ARCHIVELOG:
 
+_**1.How to set recovery file destination to '/u01/app/oracle/FRA'?**_
 
+_**2.How to set recovery file destination Size to 8900MB.?**_
+
+_**3.How to enable archivelog?**_
+
+_**4.How to disable archivelog?**_
+
+_**5.How to Check size of archive generation per day ?**_
+
+_**6.How to check FRA Usage?**_
 
 
 
