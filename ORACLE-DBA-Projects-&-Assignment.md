@@ -262,18 +262,65 @@ STARTUP;
 
 ## ARCHIVELOG:
 
+To manage your PROD database recovery settings, you will work with the Fast Recovery Area (FRA) and the database's logging mode. Since these parameters affect the instance globally, we will use ALTER SYSTEM commands.
+
 _**1.How to set recovery file destination to '/u01/app/oracle/FRA'?**_
 
-_**2.How to set recovery file destination Size to 8900MB.?**_
+This defines the physical location where Oracle will store backups, multiplexed control files, and archived redo logs.
+
+ALTER SYSTEM SET db_recovery_file_dest = '/u01/app/oracle/FRA' SCOPE=BOTH;
+
+_**2.How to set the recovery file destination Size to 8900 MB?**_
+
+You must set the size before or at the same time as the destination. Oracle will not allow the destination to be set if the size is 0.
+
+ALTER SYSTEM SET db_recovery_file_dest_size = 8900M SCOPE=BOTH;
 
 _**3.How to enable archivelog?**_
 
+Switching to ARCHIVELOG mode requires a database "bounce" because the database must be in a MOUNT state (not OPEN) to change this setting.
+
+* Shutdown the database: SHUTDOWN IMMEDIATE;
+
+* Mount the database: STARTUP MOUNT;
+
+* Enable Archiving: ALTER DATABASE ARCHIVELOG;
+
+* Open the database: ALTER DATABASE OPEN;
+
+* Verify: archive log list;
+
 _**4.How to disable archivelog?**_
+
+This is rarely done in PROD but is common in test environments to save space.
+
+1. Shutdown: SHUTDOWN IMMEDIATE;
+
+2. Mount: STARTUP MOUNT;
+
+3. Disable Archiving: ALTER DATABASE NOARCHIVELOG;
+
+4. Open: ALTER DATABASE OPEN;
 
 _**5.How to Check size of archive generation per day ?**_
 
+This is a favorite interview question for capacity planning. You can query V$LOG_HISTORY to see the volume of logs generated daily.
+
+SELECT TRUNC(first_time) AS "Date", 
+       COUNT(*) AS "Total_Logs", 
+       ROUND(SUM(blocks*block_size)/1024/1024/1024, 2) AS "Size_GB"
+FROM v$log_history
+GROUP BY TRUNC(first_time)
+ORDER BY 1 DESC;
+
 _**6.How to check FRA Usage?**_
 
+To see how much of your 8900MB is actually used and what is taking up space (backups vs. logs), query the V$RECOVERY_AREA_USAGE view.
+SELECT file_type, 
+       percent_space_used, 
+       percent_space_reclaimable, 
+       number_of_files
+FROM v$recovery_area_usage;
 
 
 
