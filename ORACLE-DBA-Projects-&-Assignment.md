@@ -177,7 +177,21 @@ FROM v$parameter;
 
 ### PROCESS & SESSION:
 
-**_**1. How to check total/active/inactive session?**_**
+Managing sessions and processes is a core responsibility of an Oracle DBA, especially in a PROD environment where resource contention can impact performance.
+
+**_**1. How to check total/active/inactive sessions?**_**
+
+Checking Total/Active/Inactive Sessions
+You can query the V$SESSION view to get a real-time count of users and background processes.
+
+SELECT COUNT(*) FROM v$session;
+
+SELECT status, COUNT(*) FROM v$session 
+GROUP BY status;
+
+SELECT sid, serial#, username, status, last_call_et/60 AS minutes_idle
+FROM v$session
+WHERE username IS NOT NULL;
 
 **_**2. How to identify and kill inactive session?**_**
 
