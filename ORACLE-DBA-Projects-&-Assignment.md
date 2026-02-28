@@ -143,3 +143,16 @@ WHERE issys_modifiable != 'FALSE';
 
 8.How to check which parameter files cannot be changed?
 
+Oracle initialization parameters are classified based on whether they can be modified dynamically while the database is running or require a database restart (bounce).
+
+Parameters that cannot be changed dynamically are called Static Parameters. These parameters require instance restart to take effect.
+
+DBAs must identify these parameters before performing configuration changes.
+
+Using V$PARAMETER View (Recommended)
+
+Oracle provides metadata describing whether a parameter is dynamically modifiable.
+
+SELECT name, value,issys_modifiable FROM v$parameter
+ORDER BY name;
+
