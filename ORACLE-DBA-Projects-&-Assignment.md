@@ -236,7 +236,21 @@ WHERE blocking_session IS NOT NULL;
 
 **_**5. How to increase process parameters?**_**
 
+The PROCESSES parameter is static, meaning it requires an SPFILE and a database restart (bounce).
 
+Step 1: Check Current Limit
+
+SHOW PARAMETER processes;
+
+Step 2: Update the SPFILE
+
+-- Setting a higher value to allow more concurrent connections
+ALTER SYSTEM SET processes=500 SCOPE=SPFILE;
+
+Step 3: Restart the Database
+
+SHUTDOWN IMMEDIATE;
+STARTUP;
 
 
 
