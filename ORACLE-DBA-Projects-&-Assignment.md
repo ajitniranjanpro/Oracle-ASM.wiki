@@ -177,5 +177,24 @@ FROM v$parameter;
 
 ### PROCESS & SESSION:
 
+**_**1. How to check total/active/inactive session?**_**
+
+**_**2. How to identify and kill inactive session?**_**
+
+**_**3. How to kill multiple inactive session via script?**_**
+
+**_**4. Commands to check blocking session?**_**
+
+**_**5. How to increase process parameters?**_**
+
+
+
+
+
+
+
+
+
+
 
 
