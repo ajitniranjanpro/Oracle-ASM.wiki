@@ -1,4 +1,4 @@
-##  PARAMETER & PASSWORDFILE:
+###   PARAMETER & PASSWORDFILE:
 
 **___1. Create pfile from spfile to location '/home/oracle/init<sid.ora>'___**
 
@@ -175,7 +175,7 @@ FROM v$parameter;
 
 ***
 
-
+### PROCESS & SESSION:
 
 
 
