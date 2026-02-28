@@ -202,7 +202,17 @@ WHERE username IS NOT NULL;
 <img width="1013" height="185" alt="image" src="https://github.com/user-attachments/assets/81e2c9bb-5d0b-4b55-bfe4-1d8ac0ff05b2" />
 
 
-**_**2. How to identify and kill inactive session?**_**
+**_**2. How to identify and kill inactive sessions?**_**
+
+An "Inactive" session is still connected but not currently executing a SQL statement. If it stays idle for too long, it may hold onto locks or memory.
+
+Identify: Look for sessions with a high LAST_CALL_ET (seconds since the last activity).
+
+Kill Command: You need the SID and SERIAL# to uniquely identify the session.
+
+-- Syntax: ALTER SYSTEM KILL SESSION 'sid, serial#';
+ALTER SYSTEM KILL SESSION '123,4567';
+
 
 **_**3. How to kill multiple inactive session via script?**_**
 
