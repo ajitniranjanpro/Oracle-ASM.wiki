@@ -195,7 +195,7 @@ GROUP BY status;
 <img width="563" height="96" alt="image" src="https://github.com/user-attachments/assets/4a566539-cfaa-4d30-ba17-6acdf4a7156f" />
 
 
-SELECT sid, serial#, username, status, last_call_et/60 AS minutes_idle
+SELECT , serial#, username, status, last_call_et/60 AS minutes_idle
 FROM v$session
 WHERE username IS NOT NULL;
 
@@ -214,9 +214,25 @@ Kill Command: You need the SID and SERIAL# to uniquely identify the session.
 ALTER SYSTEM KILL SESSION '123,4567';
 
 
-**_**3. How to kill multiple inactive session via script?**_**
+**_**3. How to kill multiple inactive sessions via a script?**_**
 
-**_**4. Commands to check blocking session?**_**
+In a professional setting, you don't kill sessions one by one. You generate a "kill script" using SQL.
+
+SELECT 'ALTER SYSTEM KILL SESSION ''' || sid || ',' || serial# || ''' IMMEDIATE;'
+FROM v$session
+WHERE status = 'INACTIVE'
+AND last_call_et > 3600 -- Longer than 1 hour
+AND username = 'APP_USER';
+
+
+
+**_**4. Commands to check the blocking session?**_**
+
+Blocking occurs when one session holds a lock on a row/table, and another session is waiting for it.
+
+SELECT sid, serial#, username, blocking_session, wait_class, seconds_in_wait
+FROM v$session
+WHERE blocking_session IS NOT NULL;
 
 **_**5. How to increase process parameters?**_**
 
