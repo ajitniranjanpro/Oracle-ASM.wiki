@@ -186,12 +186,21 @@ You can query the V$SESSION view to get a real-time count of users and backgroun
 
 SELECT COUNT(*) FROM v$session;
 
+<img width="468" height="86" alt="image" src="https://github.com/user-attachments/assets/ee2dda4e-9552-4d48-aad3-ce2ef6724caf" />
+
+
 SELECT status, COUNT(*) FROM v$session 
 GROUP BY status;
+
+<img width="563" height="96" alt="image" src="https://github.com/user-attachments/assets/4a566539-cfaa-4d30-ba17-6acdf4a7156f" />
+
 
 SELECT sid, serial#, username, status, last_call_et/60 AS minutes_idle
 FROM v$session
 WHERE username IS NOT NULL;
+
+<img width="1013" height="185" alt="image" src="https://github.com/user-attachments/assets/81e2c9bb-5d0b-4b55-bfe4-1d8ac0ff05b2" />
+
 
 **_**2. How to identify and kill inactive session?**_**
 
