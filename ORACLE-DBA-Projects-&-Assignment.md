@@ -316,6 +316,7 @@ ORDER BY 1 DESC;
 _**6.How to check FRA Usage?**_
 
 To see how much of your 8900MB is actually used and what is taking up space (backups vs. logs), query the V$RECOVERY_AREA_USAGE view.
+
 SELECT file_type, 
        percent_space_used, 
        percent_space_reclaimable, 
