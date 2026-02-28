@@ -156,3 +156,26 @@ Oracle provides metadata describing whether a parameter is dynamically modifiabl
 SELECT name, value,issys_modifiable FROM v$parameter
 ORDER BY name;
 
+List Only Static Parameters (Cannot Be Changed)
+SELECT name, value
+FROM v$parameter
+WHERE issys_modifiable = 'FALSE'
+ORDER BY name;
+
+Check if Parameter Requires Database Bounce
+ALTER SYSTEM SET processes=500 SCOPE=BOTH;
+
+Check Session Modifiability
+
+SELECT name,
+       isses_modifiable,
+       issys_modifiable
+FROM v$parameter;
+
+
+***
+
+
+
+
+
