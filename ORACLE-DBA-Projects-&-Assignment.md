@@ -254,6 +254,9 @@ STARTUP;
 
 <img width="654" height="543" alt="image" src="https://github.com/user-attachments/assets/dc306816-16ef-48d8-b9a9-f0bf27a6a2f8" />
 
+<img width="493" height="332" alt="image" src="https://github.com/user-attachments/assets/c1843052-a19d-48dc-a44f-8868182191c0" />
+
+
 ***
 
 
