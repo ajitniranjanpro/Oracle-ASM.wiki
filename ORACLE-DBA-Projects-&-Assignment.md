@@ -252,6 +252,9 @@ Step 3: Restart the Database
 SHUTDOWN IMMEDIATE;
 STARTUP;
 
+<img width="654" height="543" alt="image" src="https://github.com/user-attachments/assets/dc306816-16ef-48d8-b9a9-f0bf27a6a2f8" />
+
+***
 
 
 
