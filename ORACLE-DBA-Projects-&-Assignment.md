@@ -69,6 +69,9 @@ Shows parameters currently loaded into memory.
 SELECT name, value FROM v$parameter 
 ORDER BY name;
 
+<img width="559" height="452" alt="image" src="https://github.com/user-attachments/assets/78129c59-40b7-4785-a516-ef9abbc8550f" />
+
+
 3. View Persistent Parameters (SPFILE)
 
 Displays parameters stored in SPFILE: 
