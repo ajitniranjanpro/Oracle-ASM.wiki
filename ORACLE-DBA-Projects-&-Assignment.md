@@ -340,13 +340,14 @@ If the database is currently shut down and you want to start it up specifically 
 _Set your environment:_
 
 export ORACLE_SID=PROD
+
 sqlplus / as sysdba
 
 _Start up with the restrict flag:_
 
 STARTUP RESTRICT;
 
-_Changing an "Open" Database to Restricted Mode_
+Changing an "Open" Database to Restricted Mode
 
 If PROD is already running and you want to kick out/prevent new non-admin users:
 
@@ -360,7 +361,35 @@ The command above prevents new users from joining, but it doesn't automatically 
 
 _**2.How to bring DB to no restricted mode.**_
 
+To bring your PROD database out of restricted mode and allow normal users to log back in, you use the DISABLE command. Think of this as "opening the gates" for the public.
 
+Depending on how you started the database, there are two ways to do this:
 
+1. The Standard Method (While the DB is Open)
+
+If you started the database with STARTUP RESTRICT or used ENABLE RESTRICTED SESSION earlier, simply run this command while logged in as SYSDBA:
+
+ALTER SYSTEM DISABLE RESTRICTED SESSION;
+
+How to verify it worked:
+
+Run this query to check the current status of your PROD instance:
+
+SELECT instance_name, logins FROM v$instance;
+
+ALLOWED: Normal users can now log in.
+
+RESTRICTED: Only administrators can log in.
+
+2. The "Fresh Start" Method
+If you want to be 100% sure all previous restricted settings and any lingering administrative sessions are cleared, you can simply restart the database normally:
+
+Shut it down: 
+
+SHUTDOWN IMMEDIATE;
+
+Start it up normally (without the restrict keyword):
+
+STARTUP;
 
 ***
