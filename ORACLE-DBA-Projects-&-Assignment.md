@@ -302,7 +302,7 @@ This is rarely done in PROD but is common in test environments to save space.
 
 4. Open: ALTER DATABASE OPEN;
 
-_**5.How to Check size of archive generation per day ?**_
+_**5.How to Check size of the archive generation per day ?**_
 
 This is a favorite interview question for capacity planning. You can query V$LOG_HISTORY to see the volume of logs generated daily.
 
@@ -325,77 +325,29 @@ FROM v$recovery_area_usage;
 
 
 ***
+## Startup & Shutdown Stages:
 
-## DB CREATE/DROP & MULTIPLEXING: 
+Starting a database in Restricted Mode is like putting a "Do Not Disturb" sign on the front door. It allows only users with the RESTRICTED SESSION privilege (typically administrators) to connect, while preventing regular users from logging in.
 
-_**1. Manual Database Creation **_
+Since you are using PROD as your SID, here is the step-by-step process.
 
-Creating a manual database means you are telling Oracle to set up everything from scratch, including the files, folders, and database structure.
+_**1.How to start DB in restricted mode.**_
 
-Step 1: Set Up the Oracle Environment
+![alt](url)
 
-The SID is like the database name. We need to set this so Oracle knows which database we're working with.
+If the database is currently shut down and you want to start it up specifically for maintenance (like dropping the DB or performing a migration):
 
-export ORACLE_SID=RECO
+_Set your environment:_
 
-Step 2: Start SQL*Plus (Oracle's Command Line Tool)
-
-You use SQL*Plus to send commands to Oracle. You log in as SYSDBA (which is like the admin user for the database).
-
+export ORACLE_SID=PROD
 sqlplus / as sysdba
 
-Step 3: Create the Database
-Now we’re going to create the actual database and set it up.
+_Start up with the restrict flag:_
 
-CREATE DATABASE RECO
-USER SYS IDENTIFIED BY <password>
-USER SYSTEM IDENTIFIED BY <password>
-LOGFILE GROUP 1 ('/u01/app/oracle/oradata/RECO/redo01.log') SIZE 50M,
-        GROUP 2 ('/u01/app/oracle/oradata/RECO/redo02.log') SIZE 50M,
-        GROUP 3 ('/u01/app/oracle/oradata/RECO/redo03.log') SIZE 50M
-MAXLOGHISTORY 1
-MAXLOGFILES 5
-MAXLOGMEMBERS 5
-DATAFILE '/u01/app/oracle/oradata/RECO/system01.dbf' SIZE 500M REUSE
-SYSAUX DATAFILE '/u01/app/oracle/oradata/RECO/sysaux01.dbf' SIZE 500M REUSE
-DEFAULT TABLESPACE users
-DATAFILE '/u01/app/oracle/oradata/RECO/users01.dbf' SIZE 100M REUSE
-EXTENT MANAGEMENT LOCAL
-DEFAULT, TEMPORARY TABLESPACE temp
-TEMPFILE '/u01/app/oracle/oradata/RECO/temp01.dbf' SIZE 200M REUSE
-UNDO TABLESPACE undotbs1
-DATAFILE '/u01/app/oracle/oradata/RECO/undotbs01.dbf' SIZE 200M REUSE;
-
-Breaking it down:
-
-CREATE DATABASE RECO: Tells Oracle to create a database called RECO.
-
-USER SYS IDENTIFIED BY <password>: Creates a user called SYS, which has special administrative permissions, and gives it a password.
-
-USER SYSTEM IDENTIFIED BY <password>: Similar to SYS, this is another user for administrative tasks.
-
-LOGFILE GROUP 1...: Creates the redo log files, which store changes made to the database. This helps in case we need to recover the data.
-
-DATAFILE '/u01/app/oracle/oradata/RECO/system01.dbf': Creates the data files, which store the actual data inside the database.
-
-SYSAUX DATAFILE...: This file stores auxiliary system data.
-
-DEFAULT TABLESPACE users: This is where most of the user data will be stored.
-
-UNDO TABLESPACE undotbs1: This keeps track of changes so Oracle can undo them if needed.
-
-2. Create a PFILE (initRECO.ora): Navigate to $ORACLE_HOME/dbs and create a text file.
-
-db_name=RECO control_files=('/u01/app/oracle/oradata/RECO/control01.ctl', '/u01/app/oracle/oradata/RECO/control02.ctl') memory_target=1G
+STARTUP RESTRICT;
 
 
-
-_**2.Drop the database manually. Multiplexing of Controlfile to location '/u02/app/control03.ctl'**_ 
-
-_**3. Multiplexing of Group & Member of Redologfile to different locations.**_ 
-
-_**4. How to resize relogfile (say from 50MB to 100MB) **_
-
+_**2.How to bring DB to no restricted mode.**_
 
 
 
