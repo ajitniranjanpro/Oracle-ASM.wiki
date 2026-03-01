@@ -333,7 +333,7 @@ Since you are using PROD as your SID, here is the step-by-step process.
 
 _**1.How to start DB in restricted mode.**_
 
-![alt](url)
+Starting PROD directly into Restricted Mode
 
 If the database is currently shut down and you want to start it up specifically for maintenance (like dropping the DB or performing a migration):
 
@@ -346,6 +346,13 @@ _Start up with the restrict flag:_
 
 STARTUP RESTRICT;
 
+_Changing an "Open" Database to Restricted Mode_
+If PROD is already running and you want to kick out/prevent new non-admin users:
+Enable Restriction:
+ALTER SYSTEM ENABLE RESTRICTED SESSION;
+
+Disconnect existing users:
+The command above prevents new users from joining, but it doesn't automatically kick out people already logged in. You would need to identify and kill their sessions or perform a SHUTDOWN IMMEDIATE and then STARTUP RESTRICT.
 
 _**2.How to bring DB to no restricted mode.**_
 
