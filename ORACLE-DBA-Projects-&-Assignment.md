@@ -328,7 +328,7 @@ FROM v$recovery_area_usage;
 
 ## DB CREATE/DROP & MULTIPLEXING: 
 
-1. Manual Database Creation 
+_**1. Manual Database Creation **_
 
 Before running the CREATE DATABASE command, you must prepare the environment.
 
@@ -337,17 +337,17 @@ Before running the CREATE DATABASE command, you must prepare the environment.
 export ORACLE_SID=RECO
 export ORACLE_HOME=/u01/app/oracle/product/19c/dbhome_1
 
+2. Create a PFILE (initRECO.ora): Navigate to $ORACLE_HOME/dbs and create a text file.
+
+db_name=RECO control_files=('/u01/app/oracle/oradata/RECO/control01.ctl', '/u01/app/oracle/oradata/RECO/control02.ctl') memory_target=1G
 
 
 
+_**2.Drop the database manually. Multiplexing of Controlfile to location '/u02/app/control03.ctl'**_ 
 
+_**3. Multiplexing of Group & Member of Redologfile to different locations.**_ 
 
-
-2.Drop the database manually. Multiplexing of Controlfile to location '/u02/app/control03.ctl' 
-
-3. Multiplexing of Group & Member of Redologfile to different locations. 
-
-4. How to resize relogfile (say from 50MB to 100MB) 
+_**4. How to resize relogfile (say from 50MB to 100MB) **_
 
 
 
