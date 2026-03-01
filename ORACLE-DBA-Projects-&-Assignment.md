@@ -324,5 +324,16 @@ SELECT file_type,
 FROM v$recovery_area_usage;
 
 
+***
+
+## DB CREATE/DROP & MULTIPLEXING: 
+
+1.Manual Database Creation 
+2.Drop database manually. Multiplexing of Controlfile to location '/u02/app/control03.ctl' 
+3. Multiplexing of Group & Member of Redologfile to different location. 
+4. How to resize relogfile (say from 50MB to 100MB) 
 
 
+
+
+***
