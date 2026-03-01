@@ -328,10 +328,27 @@ FROM v$recovery_area_usage;
 
 ## DB CREATE/DROP & MULTIPLEXING: 
 
-1.Manual Database Creation 
-2.Drop database manually. Multiplexing of Controlfile to location '/u02/app/control03.ctl' 
-3. Multiplexing of Group & Member of Redologfile to different location. 
+1. Manual Database Creation 
+
+Before running the CREATE DATABASE command, you must prepare the environment.
+
+1. Set Environment Variables:
+
+export ORACLE_SID=RECO
+export ORACLE_HOME=/u01/app/oracle/product/19c/dbhome_1
+
+
+
+
+
+
+
+2.Drop the database manually. Multiplexing of Controlfile to location '/u02/app/control03.ctl' 
+
+3. Multiplexing of Group & Member of Redologfile to different locations. 
+
 4. How to resize relogfile (say from 50MB to 100MB) 
+
 
 
 
