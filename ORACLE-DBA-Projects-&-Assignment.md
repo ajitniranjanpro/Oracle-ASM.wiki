@@ -330,12 +330,59 @@ FROM v$recovery_area_usage;
 
 _**1. Manual Database Creation **_
 
-Before running the CREATE DATABASE command, you must prepare the environment.
+Creating a manual database means you are telling Oracle to set up everything from scratch, including the files, folders, and database structure.
 
-1. Set Environment Variables:
+Step 1: Set Up the Oracle Environment
+
+The SID is like the database name. We need to set this so Oracle knows which database we're working with.
 
 export ORACLE_SID=RECO
-export ORACLE_HOME=/u01/app/oracle/product/19c/dbhome_1
+
+Step 2: Start SQL*Plus (Oracle's Command Line Tool)
+
+You use SQL*Plus to send commands to Oracle. You log in as SYSDBA (which is like the admin user for the database).
+
+sqlplus / as sysdba
+
+Step 3: Create the Database
+Now we’re going to create the actual database and set it up.
+
+CREATE DATABASE RECO
+USER SYS IDENTIFIED BY <password>
+USER SYSTEM IDENTIFIED BY <password>
+LOGFILE GROUP 1 ('/u01/app/oracle/oradata/RECO/redo01.log') SIZE 50M,
+        GROUP 2 ('/u01/app/oracle/oradata/RECO/redo02.log') SIZE 50M,
+        GROUP 3 ('/u01/app/oracle/oradata/RECO/redo03.log') SIZE 50M
+MAXLOGHISTORY 1
+MAXLOGFILES 5
+MAXLOGMEMBERS 5
+DATAFILE '/u01/app/oracle/oradata/RECO/system01.dbf' SIZE 500M REUSE
+SYSAUX DATAFILE '/u01/app/oracle/oradata/RECO/sysaux01.dbf' SIZE 500M REUSE
+DEFAULT TABLESPACE users
+DATAFILE '/u01/app/oracle/oradata/RECO/users01.dbf' SIZE 100M REUSE
+EXTENT MANAGEMENT LOCAL
+DEFAULT, TEMPORARY TABLESPACE temp
+TEMPFILE '/u01/app/oracle/oradata/RECO/temp01.dbf' SIZE 200M REUSE
+UNDO TABLESPACE undotbs1
+DATAFILE '/u01/app/oracle/oradata/RECO/undotbs01.dbf' SIZE 200M REUSE;
+
+Breaking it down:
+
+CREATE DATABASE RECO: Tells Oracle to create a database called RECO.
+
+USER SYS IDENTIFIED BY <password>: Creates a user called SYS, which has special administrative permissions, and gives it a password.
+
+USER SYSTEM IDENTIFIED BY <password>: Similar to SYS, this is another user for administrative tasks.
+
+LOGFILE GROUP 1...: Creates the redo log files, which store changes made to the database. This helps in case we need to recover the data.
+
+DATAFILE '/u01/app/oracle/oradata/RECO/system01.dbf': Creates the data files, which store the actual data inside the database.
+
+SYSAUX DATAFILE...: This file stores auxiliary system data.
+
+DEFAULT TABLESPACE users: This is where most of the user data will be stored.
+
+UNDO TABLESPACE undotbs1: This keeps track of changes so Oracle can undo them if needed.
 
 2. Create a PFILE (initRECO.ora): Navigate to $ORACLE_HOME/dbs and create a text file.
 
