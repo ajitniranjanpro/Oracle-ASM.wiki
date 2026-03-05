@@ -393,3 +393,8 @@ Start it up normally (without the restrict keyword):
 STARTUP;
 
 ***
+
+## Tablespace and datafiles
+
+Managing tablespaces and datafiles is a core responsibility for any Oracle DBA. It’s essentially the bridge between the logical database structure and the physical storage on your disk.
+
