@@ -416,47 +416,7 @@ ALTER DATABASE DATAFILE '/opt/stage/shadb01.dbf' RESIZE 4G;
 
 <img width="557" height="62" alt="image" src="https://github.com/user-attachments/assets/e2c8b610-1b58-435b-99cf-0167ab193771" />
 
-SQL>  select file_name, tablespace_name,bytes /1024/1024/1024"Size in GB" from dba_data_files;
-
-FILE_NAME
---------------------------------------------------------------------------------
-TABLESPACE_NAME                Size in GB
------------------------------- ----------
-/u01/app/oracle/oradata/PROD/system01.dbf
-SYSTEM                         .888671875
-
-/u01/app/oracle/oradata/PROD/sysaux01.dbf
-SYSAUX                           .7421875
-
-/u01/app/oracle/oradata/PROD/undotbs01.dbf
-UNDOTBS1                        .33203125
-
-
-FILE_NAME
---------------------------------------------------------------------------------
-TABLESPACE_NAME                Size in GB
------------------------------- ----------
-/u01/app/oracle/oradata/PROD/users01.dbf
-USERS                          .004882813
-
-/u01/app/oracle/oradata/PROD/diab.dbf
-DIAB                           .009765625
-
-/u01/app/oracle/oradata/PROD/dev01.dbf
-DEV                             .01953125
-
-
-FILE_NAME
---------------------------------------------------------------------------------
-TABLESPACE_NAME                Size in GB
------------------------------- ----------
-/u01/app/oracle/oradata/PROD/bnk01.dbf
-BANK                            .09765625
-
-/opt/stage/shadb01.dbf
-SHA_TB01                                4
-
-
+<img width="762" height="519" alt="image" src="https://github.com/user-attachments/assets/91f9f63a-379b-4b82-a3e0-814bd5c4c0a4" />
 
 
 
