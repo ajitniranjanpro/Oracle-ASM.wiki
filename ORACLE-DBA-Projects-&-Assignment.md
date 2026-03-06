@@ -505,4 +505,10 @@ FROM dba_temp_free_space;
 
 <img width="713" height="195" alt="image" src="https://github.com/user-attachments/assets/4d0d246d-3fdc-4477-9087-4b7097ad14bb" />
 
+_**4.How to Drop temp (Default) datafile?**_
+
+If you need to remove a specific tempfile from a tablespace, use the following command. Note that Oracle allows you to drop a tempfile even while the database is open.
+
+ALTER TABLESPACE sha_temp_ts 
+DROP TEMPFILE '/u01/app/oracle/oradata/prod/sha_tmp.dbf';
 
