@@ -84,3 +84,19 @@ Foreign Archived Logs | From   standby DB
 </body>
 
 </html>
+
+
+***
+
+## Important FRA Parameters
+
+1. FRA Location
+
+<img width="679" height="291" alt="image" src="https://github.com/user-attachments/assets/a458984c-be8b-494e-89f6-247b19048392" />
+
+
+
+
+
+
+
