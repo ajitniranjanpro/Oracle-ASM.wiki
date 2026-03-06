@@ -442,6 +442,16 @@ FROM dba_tablespace_usage_metrics;
 
 <img width="594" height="413" alt="image" src="https://github.com/user-attachments/assets/2c30a55b-3eed-48ac-9e7b-bd4d919a5c49" />
 
+_**5. How will you check the number of datafile & its size which belongs to spcific tablespace.**_
+
+To check the number of datafiles and their sizes for a specific tablespace, Oracle DBAs query the DBA_DATA_FILES view:
+
+SELECT file_id, file_name, bytes/1024/1024 AS size_mb, status
+FROM dba_data_files
+WHERE tablespace_name = 'SHA_TB01';
+
+<img width="607" height="204" alt="image" src="https://github.com/user-attachments/assets/1b79cefc-32ad-4b01-88df-cac5ab2bfa9a" />
+
 
 
 
