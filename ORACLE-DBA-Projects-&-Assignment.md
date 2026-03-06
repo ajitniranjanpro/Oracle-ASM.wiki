@@ -491,5 +491,18 @@ FROM dba_temp_files;
 
 <img width="858" height="135" alt="image" src="https://github.com/user-attachments/assets/d610818b-93a3-44e0-a16c-84cbb4e35978" />
 
+_**3. Command to check temp tablespace Utilization (%free,%used)**_
+
+Monitoring temp usage is critical to prevent "Out of space" errors during large queries. The V$TEMP_SPACE_HEADER view shows how much space is currently allocated and used.
+
+SELECT 
+    tablespace_name,
+    tablespace_size/1024/1024 AS total_mb,
+    allocated_space/1024/1024 AS allocated_mb,
+    free_space/1024/1024 AS free_mb,
+    round((allocated_space/tablespace_size)*100, 2) AS percent_used
+FROM dba_temp_free_space;
+
+<img width="713" height="195" alt="image" src="https://github.com/user-attachments/assets/4d0d246d-3fdc-4477-9087-4b7097ad14bb" />
 
 
