@@ -428,5 +428,21 @@ SELECT tablespace_name, file_name FROM dba_data_files;
 
 <img width="762" height="519" alt="image" src="https://github.com/user-attachments/assets/91f9f63a-379b-4b82-a3e0-814bd5c4c0a4" />
 
+_**4. Command to check tablespace utilization (%free,%used)**_
+
+This is a standard script used by DBAs to monitor health. It compares the allocated space against the actual bytes used by segments.
+
+SELECT 
+    tablespace_name,
+    round(used_space * 8192 / 1024 / 1024, 2) "Used (MB)",
+    round(tablespace_size * 8192 / 1024 / 1024, 2) "Total (MB)",
+    round(used_percent, 2) "% Used",
+    round(100 - used_percent, 2) "% Free"
+FROM dba_tablespace_usage_metrics;
+
+<img width="594" height="413" alt="image" src="https://github.com/user-attachments/assets/2c30a55b-3eed-48ac-9e7b-bd4d919a5c49" />
+
+
+
 
 
