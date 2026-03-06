@@ -428,6 +428,7 @@ SELECT tablespace_name, file_name FROM dba_data_files;
 
 <img width="762" height="519" alt="image" src="https://github.com/user-attachments/assets/91f9f63a-379b-4b82-a3e0-814bd5c4c0a4" />
 
+
 _**4. Command to check tablespace utilization (%free,%used)**_
 
 This is a standard script used by DBAs to monitor health. It compares the allocated space against the actual bytes used by segments.
@@ -442,6 +443,7 @@ FROM dba_tablespace_usage_metrics;
 
 <img width="594" height="413" alt="image" src="https://github.com/user-attachments/assets/2c30a55b-3eed-48ac-9e7b-bd4d919a5c49" />
 
+
 _**5. How will you check the number of datafile & its size which belongs to spcific tablespace.**_
 
 To check the number of datafiles and their sizes for a specific tablespace, Oracle DBAs query the DBA_DATA_FILES view:
@@ -452,6 +454,16 @@ WHERE tablespace_name = 'SHA_TB01';
 
 <img width="607" height="204" alt="image" src="https://github.com/user-attachments/assets/1b79cefc-32ad-4b01-88df-cac5ab2bfa9a" />
 
+
+_**6.How to Drop non-default datafile?**_
+
+First check the datafile:
+
+SELECT file_name FROM dba_data_files WHERE tablespace_name='SHA_TB01';
+
+Then drop the datafile:
+
+ALTER TABLESPACE sha_tb01 DROP DATAFILE '/opt/stage/shadb01.dbf';
 
 
 
