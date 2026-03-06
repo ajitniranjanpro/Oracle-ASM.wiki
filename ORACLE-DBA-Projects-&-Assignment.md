@@ -400,10 +400,21 @@ Managing tablespaces and datafiles is a core responsibility for any Oracle DBA. 
 
 _**1. Create a tablespace sha_tb01.& Create a datafile named as shadb01.dbf in '/opt/stage/shadb01.dbf' with size 2GB**_
 
+To create the tablespace sha_tb01 with the specific 2GB datafile in your stage directory:
+
 <img width="607" height="287" alt="image" src="https://github.com/user-attachments/assets/a429b0bf-b88d-4d03-b3cc-d739ebc72d3a" />
 
 
 <img width="516" height="470" alt="image" src="https://github.com/user-attachments/assets/8d7641a5-ad9b-4f22-ab2e-a83d80bc884e" />
+
+
+_**2. How to resize the datafile shadb01.dbf to 4GB**_
+
+To increase the size of your datafile from 2GB to 4GB, use the ALTER DATABASE command:
+
+ALTER DATABASE DATAFILE '/opt/stage/shadb01.dbf' RESIZE 4G;
+
+<img width="557" height="62" alt="image" src="https://github.com/user-attachments/assets/e2c8b610-1b58-435b-99cf-0167ab193771" />
 
 
 
