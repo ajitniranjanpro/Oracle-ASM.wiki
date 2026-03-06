@@ -90,14 +90,17 @@ Foreign Archived Logs | From   standby DB
 
 ## Important FRA Parameters
 
-1. FRA Location
+_**1. FRA Location**_
 
 <img width="679" height="291" alt="image" src="https://github.com/user-attachments/assets/a458984c-be8b-494e-89f6-247b19048392" />
 
-2. FRA Size
+_**2. FRA Size**_
 
 <img width="603" height="119" alt="image" src="https://github.com/user-attachments/assets/dc679ac9-2dae-47f5-b4e9-f9138dd8ffb0" />
 
+** 3. Check FRA Usage**
+
+<img width="1116" height="406" alt="image" src="https://github.com/user-attachments/assets/cd61ae5b-cd5e-47fa-bebe-08ab87c88ffd" />
 
 
 
