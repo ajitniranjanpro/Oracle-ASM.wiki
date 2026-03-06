@@ -94,6 +94,9 @@ Foreign Archived Logs | From   standby DB
 
 <img width="679" height="291" alt="image" src="https://github.com/user-attachments/assets/a458984c-be8b-494e-89f6-247b19048392" />
 
+2. FRA Size
+
+<img width="603" height="119" alt="image" src="https://github.com/user-attachments/assets/dc679ac9-2dae-47f5-b4e9-f9138dd8ffb0" />
 
 
 
