@@ -465,6 +465,31 @@ Then drop the datafile:
 
 ALTER TABLESPACE sha_tb01 DROP DATAFILE '/opt/stage/shadb01.dbf';
 
+## TEMP TABLESPACE:
+
+Temporary tablespaces are handled slightly differently than permanent ones because they use Tempfiles instead of Datafiles. These files are used for sorting operations and hash joins that don't fit in memory (PGA).
+
+_**1. Create temp datafile sha_tmp with a size of 200 M.**_
+
+To create a dedicated temporary tablespace with a 200MB file:
+
+CREATE TEMPORARY TABLESPACE sha_tmp
+TEMPFILE '/opt/stage/sha_tmp.dbf'
+SIZE 200M;
+
+<img width="705" height="58" alt="image" src="https://github.com/user-attachments/assets/5016f90d-ed5d-4a6c-b6a4-ce8338821c4d" />
+
+
+<img width="759" height="114" alt="image" src="https://github.com/user-attachments/assets/df6d9d6c-6db1-4556-a76e-3117ffc9e519" />
+
+_**2. Check number of temp datafiles with size.**_
+
+To check the number of temporary datafiles and their size, Oracle DBAs query the DBA_TEMP_FILES view.
+
+SELECT tablespace_name, file_id, file_name, bytes/1024/1024 AS size_mb 
+FROM dba_temp_files;
+
+<img width="858" height="135" alt="image" src="https://github.com/user-attachments/assets/d610818b-93a3-44e0-a16c-84cbb4e35978" />
 
 
 
