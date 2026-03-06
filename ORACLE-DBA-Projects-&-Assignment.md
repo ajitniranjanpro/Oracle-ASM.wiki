@@ -416,6 +416,16 @@ ALTER DATABASE DATAFILE '/opt/stage/shadb01.dbf' RESIZE 4G;
 
 <img width="557" height="62" alt="image" src="https://github.com/user-attachments/assets/e2c8b610-1b58-435b-99cf-0167ab193771" />
 
+_**3. How to check list of datafiles and tablespaces in database.**_
+
+To check the list of datafiles and tablespaces in an Oracle database, DBAs usually query the data dictionary views.
+
+SELECT tablespace_name FROM dba_tablespaces;
+
+SELECT file_name FROM dba_data_files;
+
+SELECT tablespace_name, file_name FROM dba_data_files;
+
 <img width="762" height="519" alt="image" src="https://github.com/user-attachments/assets/91f9f63a-379b-4b82-a3e0-814bd5c4c0a4" />
 
 
