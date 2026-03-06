@@ -398,3 +398,12 @@ STARTUP;
 
 Managing tablespaces and datafiles is a core responsibility for any Oracle DBA. It’s essentially the bridge between the logical database structure and the physical storage on your disk.
 
+_**1. Create a tablespace sha_tb01.**_
+
+<img width="607" height="287" alt="image" src="https://github.com/user-attachments/assets/a429b0bf-b88d-4d03-b3cc-d739ebc72d3a" />
+
+
+
+
+
+
