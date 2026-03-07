@@ -41,6 +41,25 @@ $ORACLE_HOME/OPatch/opatch version
 
 <img width="440" height="96" alt="image" src="https://github.com/user-attachments/assets/5d052775-5846-4e01-b66b-526a81c18142" />
 
+_**What is lsinventory?**_
+
+lsinventory command shows all patches applied to Oracle Home.
+
+$ORACLE_HOME/OPatch/opatch lsinventory
+
+<img width="1126" height="414" alt="image" src="https://github.com/user-attachments/assets/2a4cdd80-96a4-4ce8-8904-c5126c43b781" />
+
+<img width="822" height="543" alt="image" src="https://github.com/user-attachments/assets/63222b9e-01d6-4c16-9fa3-5fb6b25bee76" />
+
+<img width="690" height="493" alt="image" src="https://github.com/user-attachments/assets/34402c55-920d-4769-ba37-799ac55c7d05" />
+
+
+
+
+
+
+
+
 
 
 
