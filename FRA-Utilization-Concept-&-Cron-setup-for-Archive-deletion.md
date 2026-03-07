@@ -245,7 +245,7 @@ noprompt | delete   without asking confirmation
 
 </html>
 
-
+---------------
 Give Execute Permission:  chmod 755 /home/oracle/delete_arch.sh
 
 To check 
@@ -253,7 +253,7 @@ ls -ltr /home/oracle/delete_arch.sh
 
 Test Script Manually :/home/oracle/delete_arch.sh
 
-
+----------
 
 
 
