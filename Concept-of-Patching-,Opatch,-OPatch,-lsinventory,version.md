@@ -14,3 +14,9 @@ Think of Oracle Database like Windows OS on your laptop. Sometimes Oracle releas
 * Stability problems
 
 These updates are called PATCHES.
+
+_**Oracle releases patches like:**_
+
+* RU (Release Update)
+* RUR (Release Update Revision)
+* One-off Patch
