@@ -69,6 +69,8 @@ lsnrctl stop
 Shutdown database : shutdown immediate;
 
 
+***
+
 
 2️⃣ Patching Execution (Apply 19.15 RU)
 
@@ -84,6 +86,8 @@ Go to patch directory:  cd 33515361
 Step 3 — Verify Patch Inventory
 
 $ORACLE_HOME/OPatch/opatch lsinventory
+
+***
 
 
 3️⃣ Post-Patching Steps
@@ -117,6 +121,8 @@ Step 5 — Start Listener
 
 lsnrctl start
 
+
+***
 
 
 
