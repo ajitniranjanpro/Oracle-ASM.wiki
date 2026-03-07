@@ -106,8 +106,21 @@ _**4. Detailed FRA Usage by File Type**_
 
 <img width="739" height="317" alt="image" src="https://github.com/user-attachments/assets/0440cbfc-7ebd-4641-adff-126d3c700259" />
 
+_**5. What Happens When FRA is Full?**_
 
+When FRA reaches 100%:
 
+Oracle throws an error:
 
+ORA-19809: limit exceeded for recovery files
+ORA-19804: cannot reclaim space from recovery area
+
+Database may stop archiving.This can cause database hang.
+
+Solutions When FRA is Full
+
+1️⃣ Delete archive logs
+2️⃣ Increase FRA size
+3️⃣ Backup and delete old files
 
 
