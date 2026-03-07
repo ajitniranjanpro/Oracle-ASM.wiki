@@ -4,3 +4,13 @@
 <img width="691" height="448" alt="image" src="https://github.com/user-attachments/assets/22a16260-9ba2-4942-b1e8-693036a020de" />
 <img width="624" height="689" alt="image" src="https://github.com/user-attachments/assets/485a8149-6568-4a99-93b1-7927458bed55" />
 <img width="691" height="448" alt="image" src="https://github.com/user-attachments/assets/36dc330d-3012-4c9e-87dd-1649daecf407" />
+
+
+Think of Oracle Database like Windows OS on your laptop. Sometimes Oracle releases updates (patches) to fix:
+
+* Bugs
+* Security vulnerabilities
+* Performance issues
+* Stability problems
+
+These updates are called PATCHES.
