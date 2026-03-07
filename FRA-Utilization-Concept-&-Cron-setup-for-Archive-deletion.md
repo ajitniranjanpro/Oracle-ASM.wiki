@@ -116,12 +116,36 @@ ORA-19809: limit exceeded for recovery files
 
 ORA-19804: cannot reclaim space from recovery area
 
-Database may stop archiving.This can cause database hang.
+The database may stop archiving. This can cause a database hang.
 
-Solutions When FRA is Full
+Solutions When the FRA is Full
 
 1️⃣ Delete archive logs
 2️⃣ Increase FRA size
 3️⃣ Backup and delete old files
+
+Syntax:  alter system set db_recovery_file_dest_size=100G;
+
+
+***
+
+## Cron Setup for Archive Log Deletion
+
+In Oracle Database, archive logs can quickly fill the Fast Recovery Area (FRA) if they are not deleted regularly. To automate deletion, we use a cron job in Linux that runs an RMAN command/script at scheduled intervals.
+
+When the database is in ARCHIVELOG mode, every redo log switch creates an archive log file.
+
+If we don't delete them:Disk (FRA) becomes 100% full ,Database may hang or stop transactions
+
+So we schedule automatic deletion like: Delete archive logs older than 2 days , Delete archive logs already backed up
+
+This is done using:
+
+RMAN script
+
+Cron scheduler
+
+
+
 
 
