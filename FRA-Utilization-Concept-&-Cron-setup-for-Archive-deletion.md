@@ -113,6 +113,7 @@ When FRA reaches 100%:
 Oracle throws an error:
 
 ORA-19809: limit exceeded for recovery files
+
 ORA-19804: cannot reclaim space from recovery area
 
 Database may stop archiving.This can cause database hang.
