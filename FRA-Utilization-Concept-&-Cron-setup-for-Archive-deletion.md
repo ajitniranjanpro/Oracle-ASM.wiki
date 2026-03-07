@@ -98,11 +98,11 @@ _**2. FRA Size**_
 
 <img width="603" height="119" alt="image" src="https://github.com/user-attachments/assets/dc679ac9-2dae-47f5-b4e9-f9138dd8ffb0" />
 
-_** 3. Check FRA Usage**_
+_**3. Check FRA Usage**_
 
 <img width="1116" height="406" alt="image" src="https://github.com/user-attachments/assets/cd61ae5b-cd5e-47fa-bebe-08ab87c88ffd" />
 
-Detailed FRA Usage by File Type
+_**4. Detailed FRA Usage by File Type**_
 
 <img width="739" height="317" alt="image" src="https://github.com/user-attachments/assets/0440cbfc-7ebd-4641-adff-126d3c700259" />
 
