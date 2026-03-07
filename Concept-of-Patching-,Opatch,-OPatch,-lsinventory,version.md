@@ -54,6 +54,33 @@ $ORACLE_HOME/OPatch/opatch lsinventory
 <img width="690" height="493" alt="image" src="https://github.com/user-attachments/assets/34402c55-920d-4769-ba37-799ac55c7d05" />
 
 
+_**Practical Patching Process (Real Production Steps)**_
+
+Step 1 — Check Oracle Home   : echo $ORACLE_HOME
+
+Step 2 — Check OPatch Version: $ORACLE_HOME/OPatch/opatch version
+
+Step 3 — Check Current Patches: $ORACLE_HOME/OPatch/opatch lsinventory
+
+Step 4 — Download Patch From Oracle Support (MOS)
+
+Step 5 — Unzip Patch
+
+Step 6 — Stop Database   :  shutdown immediate;
+
+Step 7 — Apply Patch : Move to patch directory: cd 34765931   $ORACLE_HOME/OPatch/opatch apply
+
+Step 8 — Start Database   : startup
+
+Step 9 — Run datapatch (important)  :  $ORACLE_HOME/OPatch/datapatch -verbose
+
+
+Q: How do you check which patches are applied?
+
+1.  $ORACLE_HOME/OPatch/opatch lsinventory 
+ 
+
+2.  SELECT * FROM dba_registry_sqlpatch;
 
 
 
