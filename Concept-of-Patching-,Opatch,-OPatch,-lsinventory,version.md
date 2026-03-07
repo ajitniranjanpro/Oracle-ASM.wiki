@@ -28,6 +28,7 @@ OPatch is a utility tool provided by Oracle to apply patches to the Oracle softw
 It works on ORACLE_HOME.
 
 Location usually: $ORACLE_HOME/OPatch
+
 <img width="592" height="49" alt="image" src="https://github.com/user-attachments/assets/b961b61f-fa74-49db-8762-0c7a3c7f9873" />
 
 
