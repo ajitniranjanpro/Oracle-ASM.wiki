@@ -54,6 +54,9 @@ $ORACLE_HOME/OPatch/opatch lsinventory
 <img width="690" height="493" alt="image" src="https://github.com/user-attachments/assets/34402c55-920d-4769-ba37-799ac55c7d05" />
 
 
+***
+
+
 _**Practical Patching Process (Real Production Steps)**_
 
 Step 1 — Check Oracle Home   : echo $ORACLE_HOME
