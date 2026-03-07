@@ -8,6 +8,10 @@ We divide it into 3 phases:
 3️⃣ Post-Patching Steps
 
 
+
+
+***
+
 1️⃣ Prechecks (Before Patching)
 
 Before applying 19.15 RU, DBAs must ensure the environment is safe.
