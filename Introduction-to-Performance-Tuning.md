@@ -31,3 +31,9 @@ Performance tuning is the process of identifying performance bottlenecks and opt
 * Users experience delays
 
 * System resources get wasted
+
+
+
+<img width="1228" height="688" alt="image" src="https://github.com/user-attachments/assets/26d307a9-d4ea-4f3e-bec4-30fe6aa00fd5" />
+
+
