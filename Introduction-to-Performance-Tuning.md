@@ -33,8 +33,10 @@ Performance tuning is the process of identifying performance bottlenecks and opt
 * System resources get wasted
 
 
+***
 
-<img width="1228" height="688" alt="image" src="https://github.com/user-attachments/assets/26d307a9-d4ea-4f3e-bec4-30fe6aa00fd5" />
+<img width="1224" height="687" alt="image" src="https://github.com/user-attachments/assets/f45a3c7d-d91a-4469-8bc5-54c3dda67013" />
+
 
 ***
 
