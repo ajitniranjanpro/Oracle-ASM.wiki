@@ -59,7 +59,49 @@ Create the backup script that will trigger the full backup. Let's name the scrip
 
 > vi /u01/rman/full_backup.sh> 
 
+**In the full_backup.sh script, add the following RMAN commands:**
 
+> #!/bin/bash
+> export ORACLE_SID=your_oracle_sid
+> export ORACLE_HOME=/u01/app/oracle/product/19/db
+> export PATH=$ORACLE_HOME/bin:$PATH
+
+> rman target / <<EOF
+> RUN {
+>     BACKUP DATABASE PLUS ARCHIVELOG;
+>     DELETE OBSOLETE;
+> }
+> EOF
+
+Replace your_oracle_sid with your Oracle SID.
+
+Save and exit the script.
+
+**Make the script executable:**
+
+> chmod +x /u01/rman/full_backup.sh
+
+
+**Step 3: Set Up the Cron Job to Automate the Backup**
+
+Edit the crontab for the user running the backup.
+
+> crontab -e
+
+Add the following cron job entry to run the backup script every day at 2 AM:
+
+> 0 2 * * * /u01/rman/full_backup.sh > /u01/rman/backup.log 2>&1
+
+
+> This means:
+
+> 0 2 * * * — The script will run at 2 AM every day.
+
+> /u01/rman/full_backup.sh — The script to run.
+
+> > /u01/rman/backup.log 2>&1 — Redirecting output (standard output and error) to the backup log file.
+
+Save and exit the crontab.
 
 
 
