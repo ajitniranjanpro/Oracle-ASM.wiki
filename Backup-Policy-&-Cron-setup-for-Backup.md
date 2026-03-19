@@ -46,10 +46,18 @@ SSH into the Oracle server where the backups will be stored.
 
 Create a directory to store RMAN backups:
 
-mkdir -p /u01/rman
-chmod 755 /u01/rman
+> mkdir -p /u01/rman
+
+> chmod 755 /u01/rman
 
 This directory will store all your RMAN backups, logs, and scripts.
+
+
+**Step 2: Create the RMAN Backup Script**
+
+Create the backup script that will trigger the full backup. Let's name the script full_backup.sh.
+
+> vi /u01/rman/full_backup.sh> 
 
 
 
