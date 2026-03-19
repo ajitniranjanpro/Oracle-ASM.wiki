@@ -104,4 +104,17 @@ Add the following cron job entry to run the backup script every day at 2 AM:
 Save and exit the crontab.
 
 
+**Step 4: Verify the Cron Job**
+
+Check the cron jobs to verify that your backup job is listed:
+
+> crontab -l
+
+
+**Step 5: Monitor the Backup**
+
+You can monitor the backup process by checking the log file:
+
+> cat /u01/rman/backup.log
+
 
