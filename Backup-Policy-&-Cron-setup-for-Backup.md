@@ -31,3 +31,27 @@ Regularly check and validate the integrity of backups using checksum or restore 
 ## Security:
 
 Encrypt backup files to ensure data confidentiality.
+
+
+
+***
+
+## Cron Setup for Backup
+
+To automate the backup process, you can use cron jobs. Below is a step-by-step guide to set up cron for backing up your data:
+
+**Step 1: Create a Directory for Backups**
+
+SSH into the Oracle server where the backups will be stored.
+
+Create a directory to store RMAN backups:
+
+mkdir -p /u01/rman
+chmod 755 /u01/rman
+
+This directory will store all your RMAN backups, logs, and scripts.
+
+
+
+
+
