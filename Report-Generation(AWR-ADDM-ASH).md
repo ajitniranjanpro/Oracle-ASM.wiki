@@ -8,3 +8,11 @@ Purpose: Provides a comprehensive "health check" of the database over a specific
 Log in as SYSDBA and run the following script:
 
 @$ORACLE_HOME/rdbms/admin/awrrpt.sql
+
+> Format: Choose HTML (recommended for readability) or text.
+
+> Days: Enter the number of days of snapshots you want to list.
+
+> Snapshots: Select the Begin and End Snap IDs that cover the period of interest.
+
+> Filename: Accept the default or provide a custom name (e.g., awr_prod_mar27.html).
