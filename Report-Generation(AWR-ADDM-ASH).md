@@ -37,3 +37,13 @@ So:
 > Longer retention = more historical analysis
 
 > Short retention = saves space
+
+
+##  Snapshot Interval (Time Duration)
+
+👉 It is the time gap between two AWR snapshots.
+
+✅ Default Value:
+60 minutes (1 hour)
+
+So Oracle automatically takes a snapshot every 1 hour.
