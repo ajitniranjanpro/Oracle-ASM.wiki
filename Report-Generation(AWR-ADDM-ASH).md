@@ -18,6 +18,11 @@ Log in as SYSDBA and run the following script:
 > Filename: Accept the default or provide a custom name (e.g., awr_prod_mar27.html).
 
 
-
-
 ***
+## Default Retention Period
+
+Retention: 8 days (default)
+Interval: 60 minutes (default)
+
+So:
+➡️ Oracle keeps performance data for 8 days, then purges older snapshots automatically.
