@@ -22,6 +22,7 @@ Log in as SYSDBA and run the following script:
 ## Default Retention Period
 
 Retention: 8 days (default)
+
 Interval: 60 minutes (default)
 
 So:
