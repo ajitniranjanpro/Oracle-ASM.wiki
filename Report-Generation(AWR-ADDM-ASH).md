@@ -29,7 +29,11 @@ So:
 ➡️ Oracle keeps performance data for 8 days, then purges older snapshots automatically.
 
 ## Retention depends on:
+
 > Disk space (SYSAUX tablespace)
+
 > Performance needs
+
 > Longer retention = more historical analysis
+
 > Short retention = saves space
