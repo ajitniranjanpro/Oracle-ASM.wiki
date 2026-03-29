@@ -86,3 +86,11 @@ To change the interval to 15 minutes:
 
 Run the query from Step 1 again to ensure the snap_interval now reflects 00:15:00.
 
+
+## Why its showing only one snapshot ID??
+
+* The database is not running.
+
+* The database may have been restarted.
+
+* The instance has just come up.
