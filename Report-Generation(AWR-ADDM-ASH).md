@@ -75,13 +75,9 @@ To change the interval to 15 minutes:
 >   DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS(
 
 >     interval  =>  15, 
-
 >     retention =>  11520 -- 8 days in minutes (8 * 24 * 60)
-
 >   );
-
 > END;
-
 > /
 
 3. Verify the Change
