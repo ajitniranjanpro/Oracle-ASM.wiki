@@ -62,3 +62,23 @@ Before making changes, verify the current retention (how long snapshots are kept
 Snap_interval: Usually displayed as +00000 01:00:00.0 (1 hour).
 
 Retention: Usually +00008 00:00:00.0 (8 days).
+
+
+2. Modify the Interval
+
+Use the DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS procedure. The interval parameter is defined in minutes.
+
+To change the interval to 15 minutes:
+
+> BEGIN
+>   DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS(
+>     interval  =>  15, 
+>     retention =>  11520 -- 8 days in minutes (8 * 24 * 60)
+>   );
+> END;
+> /
+
+3. Verify the Change
+
+Run the query from Step 1 again to ensure the snap_interval now reflects 00:15:00.
+
