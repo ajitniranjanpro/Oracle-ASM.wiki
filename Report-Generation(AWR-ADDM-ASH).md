@@ -47,3 +47,18 @@ So:
 60 minutes (1 hour)
 
 So Oracle automatically takes a snapshot every 1 hour.
+
+
+## Steps to Reduce the AWR Snapshot Interval
+
+1. Check Current Settings
+
+Before making changes, verify the current retention (how long snapshots are kept) and the current interval (how often they are taken).
+
+> SELECT snap_interval, retention 
+
+> FROM dba_hist_wr_control;
+
+Snap_interval: Usually displayed as +00000 01:00:00.0 (1 hour).
+
+Retention: Usually +00008 00:00:00.0 (8 days).
