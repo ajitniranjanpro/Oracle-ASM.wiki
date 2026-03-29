@@ -77,6 +77,7 @@ To change the interval to 15 minutes:
 >     interval  =>  15, 
 >     retention =>  11520 -- 8 days in minutes (8 * 24 * 60)
 >   );
+
 > END;
 > /
 
